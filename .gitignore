@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded documents
+uploads/
+
+# ChromaDB data
+chroma_db/
+
+# Testing
+.pytest_cache/
+.coverage
+
+documents.db
