@@ -16,7 +16,8 @@ class GeminiAnswerGenerator(AnswerGenerator):
     def generate(
         self,
         question: str,
-        context: list[RetrievedChunk]
+        context: list[RetrievedChunk],
+        conversation_history: str=""
     ) -> str:
 
         context_text = "\n\n".join(
@@ -41,6 +42,16 @@ Rules:
 2. If the context does not contain the answer, clearly say so.
 3. Give a clear and concise answer.
 4. Do not use outside knowledge.
+5. Use previous conversation only to understand follow-up questions.
+6. All factual answers must still be supported by the document context.
+7. If the user asks about a previous question or answer,
+   use the Previous Conversation section to answer.
+8. You may recall previous answers directly from conversation
+   history without requiring the information to appear again
+   in the document context.
+
+Previous Conversation:
+{conversation_history}
 
 Document Context:
 {context_text}

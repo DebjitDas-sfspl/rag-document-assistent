@@ -12,6 +12,7 @@ class AnswerGenerator(ABC):
     def generate(
         self,
         question: str,
-        context: list[RetrievedChunk]
+        context: list[RetrievedChunk],
+        conversation_history: str=""
     ) -> str:
         pass

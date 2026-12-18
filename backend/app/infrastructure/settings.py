@@ -11,7 +11,13 @@ class Settings(BaseSettings):
 
 
     GEMINI_API_KEY: str
+    SARVAM_API_KEY: str
+
     DATABASE_URL: str = f"sqlite:///{PROJECT_ROOT / 'backend' / 'documents.db'}"
+
+    CONVERSATION_DB_PATH: str = str(
+        PROJECT_ROOT / "backend" / "conversation_memory.db"
+    )
 
     CHROMA_PERSIST_DIRECTORY: str = str(
         PROJECT_ROOT / "backend" / "chroma_db"

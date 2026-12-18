@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from app.api.dependencies.question import (
-    get_ask_question_use_case
+    get_conversation_memory_service
 )
 
 from app.api.schemas.question import QuestionRequest
@@ -11,8 +11,8 @@ from app.api.schemas.answer import (
     RetrievedChunkResponse
 )
 
-from app.application.use_cases.ask_question import (
-    AskQuestionUseCase
+from app.infrastructure.memory.conversation_memory_service import (
+    ConversationMemoryService
 )
 
 
@@ -25,15 +25,20 @@ router = APIRouter(
 @router.post("/", response_model=AnswerResponseSchema)
 def ask_question(
     request: QuestionRequest,
-    use_case: AskQuestionUseCase = Depends(
-        get_ask_question_use_case
+    memory_service: ConversationMemoryService = Depends(
+        get_conversation_memory_service
     )
 ):
+
     try:
-        result = use_case.execute(request.question)
+        result = memory_service.ask(
+            question=request.question,
+            conversation_id=request.conversation_id
+        )
 
         return AnswerResponseSchema(
             answer=result.answer,
+            conversation_id=request.conversation_id,
             sources=[
                 RetrievedChunkResponse(
                     content=source.content,
@@ -51,4 +56,3 @@ def ask_question(
             status_code=400,
             detail=str(error)
         )
-        

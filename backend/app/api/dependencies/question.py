@@ -18,6 +18,13 @@ from app.application.use_cases.ask_question import (
 from app.infrastructure.ai.gemini_client import (
     create_gemini_client
 )
+
+from fastapi import Request, Depends
+
+from app.infrastructure.memory.conversation_memory_service import (
+    ConversationMemoryService
+)
+
 from app.infrastructure.settings import settings
 
 
@@ -42,4 +49,16 @@ def get_ask_question_use_case() -> AskQuestionUseCase:
     return AskQuestionUseCase(
         retriever=retriever,
         answer_generator=answer_generator
+    )
+
+def get_conversation_memory_service(
+    request: Request,
+    ask_question_use_case: AskQuestionUseCase = Depends(
+        get_ask_question_use_case
+    )
+) -> ConversationMemoryService:
+
+    return ConversationMemoryService(
+        checkpointer=request.app.state.conversation_checkpointer,
+        ask_question_use_case=ask_question_use_case
     )

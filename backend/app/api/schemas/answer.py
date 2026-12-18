@@ -13,5 +13,6 @@ class RetrievedChunkResponse(BaseModel):
 
 class AnswerResponseSchema(BaseModel):
     answer: str
+    conversation_id: str
     sources: list[RetrievedChunkResponse]
     

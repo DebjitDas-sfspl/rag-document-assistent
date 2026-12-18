@@ -22,7 +22,7 @@ class AskQuestionUseCase:
         self.retriever = retriever
         self.answer_generator = answer_generator
 
-    def execute(self, question: str) -> AnswerResponse:
+    def execute(self, question: str, conversation_history: str= "") -> AnswerResponse:
 
         if not question or not question.strip():
             raise ValueError("Question cannot be empty")
@@ -40,7 +40,8 @@ class AskQuestionUseCase:
 
         answer = self.answer_generator.generate(
             question=question,
-            context=retrieved_chunks
+            context=retrieved_chunks,
+            conversation_history=conversation_history
         )
 
         return AnswerResponse(
