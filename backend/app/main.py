@@ -1,6 +1,6 @@
 
 from contextlib import asynccontextmanager
-
+from app.api.routes.voice_stream import router as voice_stream_router
 from fastapi import FastAPI
 
 from app.infrastructure.database_initializer import create_tables
@@ -34,3 +34,4 @@ app = FastAPI(
 app.include_router(questions_router)
 app.include_router(documents_router)
 app.include_router(voice_router)
+app.include_router(voice_stream_router)
