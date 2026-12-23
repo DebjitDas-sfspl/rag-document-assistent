@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Ask questions and find answers across your documents." />
+    <title>Paper — document assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <a class="brand" href="#" aria-label="Paper home"><span class="brand-mark">p</span><span class="brand-word">Paper</span></a>
+          <button class="icon-button sidebar-toggle" id="sidebar-toggle" aria-label="Collapse sidebar" title="Collapse sidebar">☰</button>
+        </div>
+        <button class="new-chat nav-item active" id="nav-chat"><span class="nav-icon">✎</span><span>New Conversation</span><span class="shortcut">⌘ K</span></button>
+        <button class="nav-item" id="nav-library"><span class="nav-icon">▤</span><span>Documents</span><span class="nav-count" id="doc-count">0</span></button>
+        <div class="sidebar-section-label"><span>Your documents</span><button id="sidebar-add" aria-label="Add a PDF" title="Add a PDF">＋</button></div>
+        <div id="sidebar-documents" class="sidebar-documents"><div class="empty-sidebar">Your uploaded PDFs<br />will appear here.</div></div>
+        <div class="sidebar-spacer"></div>
+        <button class="profile-button"><span class="profile-avatar">Y</span><span class="profile-copy"><strong>Your workspace</strong><small>Personal</small></span><span class="profile-menu">···</span></button>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open sidebar">☰</button>
+          <div class="model-picker"><span>Paper</span><span class="model-muted">Assistant</span><span class="chevron">⌄</span></div>
+          <div class="top-actions"><span class="secure-pill"><span class="secure-dot"></span> Private</span></div>
+        </header>
+        <section class="chat-layout">
+          <div class="chat-scroll" id="chat-scroll">
+            <div class="welcome" id="welcome">
+              <div class="welcome-mark">p</div>
+              <h1>What can I help you find?</h1>
+              <p>Ask anything about the documents in your workspace.</p>
+              <div class="suggestions" id="suggestions">
+                <button class="suggestion" data-question="What are the main ideas in my documents?"><span class="suggestion-icon">✳</span><span><strong>Summarize a document</strong><small>Get the key ideas in a few sentences</small></span><b>↗</b></button>
+                <button class="suggestion" data-question="What are the key dates and deadlines?"><span class="suggestion-icon">◷</span><span><strong>Find dates and deadlines</strong><small>Pull out important dates and timelines</small></span><b>↗</b></button>
+                <button class="suggestion" data-question="What decisions or recommendations are mentioned?"><span class="suggestion-icon">⌕</span><span><strong>Find a specific detail</strong><small>Search across your uploaded PDFs</small></span><b>↗</b></button>
+              </div>
+            </div>
+            <div id="messages" class="messages" aria-live="polite"></div>
+          </div>
+          <div class="composer-area">
+            <form id="question-form" class="composer">
+              <textarea id="question-input" rows="1" placeholder="Message Paper" aria-label="Your question"></textarea>
+              <div class="composer-bottom">
+                <div class="composer-tools">
+                  <button type="button" class="composer-tool" id="library-add" title="Add a PDF" aria-label="Add a PDF">＋</button>
+                  <span class="composer-hint">Add a PDF to ask questions about it</span>
+                </div>
+                <div class="composer-actions">
+                  <button type="button" class="voice-button" id="voice-button" title="Start voice input" aria-label="Start voice input" aria-pressed="false"><span id="voice-icon">◖</span><span id="voice-label">Voice</span></button>
+                  <button class="send-button" id="send-button" type="submit" aria-label="Send question">↑</button>
+                </div>
+              </div>
+            </form>
+            <div class="composer-disclaimer">Paper can make mistakes. Check important details in the cited sources.</div>
+            <div id="voice-status" class="voice-status" hidden></div>
+          </div>
+        </section>
+      </main>
+
+      <section class="upload-card" id="upload-card" hidden>
+        <label class="dropzone" id="dropzone" for="file-input">Drop a PDF here or browse files</label>
+        <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+        <div class="upload-progress" id="upload-progress" hidden><span class="spinner"></span><span id="upload-message">Adding your document…</span></div>
+      </section>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <script src="main.js" defer></script>
+  </body>
+</html>

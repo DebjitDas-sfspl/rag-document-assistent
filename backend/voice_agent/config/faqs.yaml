@@ -1,0 +1,28 @@
+faqs:
+  - id: "office_hours"
+    question: "What are your office hours?"
+    answer: >
+      Our demo office hours are Monday to Friday,
+      from 9 AM to 6 PM.
+
+  - id: "weekend_hours"
+    question: "Are you open on weekends?"
+    answer: >
+      Our demo office is closed on Saturday and Sunday.
+
+  - id: "services"
+    question: "What services do you provide?"
+    answer: >
+      We provide customer support and general office assistance.
+
+  - id: "nearest_branch"
+    question: "Where is your nearest branch?"
+    answer: >
+      Could you please tell me your city or PIN code?
+      I need that information to help identify the nearest branch.
+
+  - id: "contact"
+    question: "How can I contact customer support?"
+    answer: >
+      I don't have a verified customer support number configured yet.
+      Please check the company's official contact information.
